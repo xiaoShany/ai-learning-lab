@@ -187,3 +187,7 @@ mvn -pl ai-springai spring-boot:run -Dspring-boot.run.profiles=pgvector
 Spring Boot `3.4.5` · Spring AI `1.0.0` · LangChain4j `1.0.0` · LangGraph4j `1.6.0-beta5`
 
 升级只改根 `pom.xml` 的 `<properties>`，并跑一遍回归。
+
+## 许可证
+
+[MIT](LICENSE) © 2026 xiaoShany

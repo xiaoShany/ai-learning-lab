@@ -1,0 +1,30 @@
+# 统一换行符：仓库内文本文件一律以 LF 存储，避免跨平台差异
+* text=auto eol=lf
+
+# Windows 脚本保持 CRLF，PowerShell / cmd 对 LF 兼容性不稳定
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# 显式声明为文本（含中文，需按 UTF-8 处理）
+*.md      text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf
+*.xml     text eol=lf
+*.java    text eol=lf
+*.json    text eol=lf
+*.sql     text eol=lf
+
+# 二进制文件禁止做换行转换与文本 diff
+*.jar   binary
+*.war   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.pdf   binary
+*.zip   binary
+
+# 让 GitHub 语言统计忽略文档，突出 Java
+docs/** linguist-documentation

@@ -20,7 +20,8 @@ public class OrderTools {
 
     @Tool("按订单号查询订单详情，返回状态、金额、商品和收货地址")
     public Order queryOrder(@P("订单号，格式如 SO20240101001") String orderNo) {
-        int bucket = Math.abs(orderNo.hashCode()) % 3;
+        // floorMod 而非 abs：Math.abs(Integer.MIN_VALUE) 仍为负数，会让 switch 落空
+        int bucket = Math.floorMod(orderNo.hashCode(), 3);
         String status = switch (bucket) {
             case 0 -> "待发货";
             case 1 -> "运输中";

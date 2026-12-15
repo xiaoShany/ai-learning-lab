@@ -110,7 +110,7 @@ public class LegacyOrderClient {
     }
 
     private Order mockOrder(String orderNo) {
-        int bucket = Math.abs(orderNo.hashCode()) % 3;
+        int bucket = Math.floorMod(orderNo.hashCode() , 3);
         String status = switch (bucket) {
             case 0 -> "待发货";
             case 1 -> "运输中";

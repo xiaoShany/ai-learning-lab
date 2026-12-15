@@ -3,6 +3,7 @@ package com.ailearn.lc4j.config;
 import com.ailearn.lc4j.assistant.CopyWriter;
 import com.ailearn.lc4j.assistant.KbAssistant;
 import com.ailearn.lc4j.assistant.ShopAssistant;
+import com.ailearn.lc4j.reflect.ReflectAssistant;
 import com.ailearn.lc4j.tool.OrderTools;
 import dev.langchain4j.data.segment.TextSegment;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
@@ -36,6 +37,17 @@ public class AiServicesConfig {
     @Bean
     public CopyWriter copyWriter(ChatModel chatModel) {
         return AiServices.builder(CopyWriter.class)
+                .chatModel(chatModel)
+                .build();
+    }
+
+    /**
+     * 反思模式的三个人格（起草 / 批评 / 修订）。
+     * 无需工具、无需记忆 —— 反思要的是"干净的单轮判断"，带上历史反而干扰批评。
+     */
+    @Bean
+    public ReflectAssistant reflectAssistant(ChatModel chatModel) {
+        return AiServices.builder(ReflectAssistant.class)
                 .chatModel(chatModel)
                 .build();
     }

@@ -140,6 +140,7 @@ curl "http://localhost:8080/api/rag/ask?q=退货的运费谁承担&tenantId=t1"
 | `GET /api/rag/search?q=&tenantId=` | 只看召回（调试用） |
 | `GET /api/agent/native?q=` | 框架原生 tool calling |
 | `GET /api/agent/react?q=` | 手写 ReAct（返回完整轨迹） |
+| `GET /api/reflect/run?q=` | 反思模式（起草→批评→修订→再批评） |
 | `POST /api/workflow/ticket/start` | 工单工作流启动（止于人工审核） |
 | `POST /api/workflow/ticket/{id}/review?approved=true` | 人工审核 |
 | `GET /api/multiagent/handle?q=` | Supervisor 多智能体 |
@@ -153,6 +154,7 @@ curl "http://localhost:8080/api/rag/ask?q=退货的运费谁承担&tenantId=t1"
 | `GET /lc4j/chat?msg=&userId=` | AiServices + 工具 + 记忆 |
 | `GET /lc4j/copy?product=&tone=` | 模板化调用 |
 | `GET /lc4j/rag?q=` | ContentRetriever 检索增强 |
+| `GET /lc4j/reflect?q=` | 反思模式（AiServices 接口返回 POJO） |
 
 ### ai-langgraph4j（:8082）
 
@@ -161,6 +163,7 @@ curl "http://localhost:8080/api/rag/ask?q=退货的运费谁承担&tenantId=t1"
 | `GET /graph/react?q=` | ReAct 状态图（agent ↔ tools 循环） |
 | `GET /graph/supervisor?q=` | 多智能体路由图 |
 | `GET /graph/review?q=` | 业务分支图（投诉升级 / 起草待审） |
+| `GET /graph/reflect?q=` | 反思回环图（draft → critique → revise，最多 2 轮） |
 
 ## 切换到 pgvector（可选）
 

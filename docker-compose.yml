@@ -1,0 +1,21 @@
+services:
+  pgvector:
+    image: pgvector/pgvector:pg16
+    container_name: ai-learn-pgvector
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: ai_learn
+      POSTGRES_USER: ai
+      POSTGRES_PASSWORD: ai
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ai -d ai_learn"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - pgvector-data:/var/lib/postgresql/data
+
+volumes:
+  pgvector-data:

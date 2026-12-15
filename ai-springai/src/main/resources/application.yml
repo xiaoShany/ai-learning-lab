@@ -1,0 +1,69 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-springai-lab
+  # 默认使用内存向量库，不连数据库；要连 pgvector 时用 --spring.profiles.active=pgvector
+  # （DataSource 由 PgVectorStoreConfig 自己构建，因此这里关掉自动配置，避免默认启动报错）
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+  ai:
+    openai:
+      # 中转站/网关地址：不要带 /v1（Spring AI 会自动拼 /v1/chat/completions、/v1/embeddings）
+      # 换成内网网关时只改环境变量 AI_BASE_URL
+      base-url: ${AI_BASE_URL:https://your-openai-compatible-gateway}
+      api-key: ${AI_API_KEY:sk-please-set-me}
+      chat:
+        options:
+          # 中转站支持哪些模型就用哪个，例如 gpt-4o-mini / deepseek-chat / qwen-plus
+          model: ${AI_CHAT_MODEL:gpt-4o-mini}
+          temperature: 0.3
+      embedding:
+        # 向量模型：text-embedding-3-small / text-embedding-v3 / bge-m3 等
+        options:
+          model: ${AI_EMBEDDING_MODEL:text-embedding-3-small}
+    model:
+      chat: openai
+      embedding: openai
+
+ai:
+  app:
+    # 全局人设：所有 ChatClient 默认继承，改这里等于改整个"数字员工"的性格
+    system-prompt: |
+      你是「智联商城」的智能客服助理。
+      规则：
+      1. 只根据工具返回的数据和知识库内容回答，不要编造订单、金额、政策。
+      2. 数据不足时明确说"我需要更多信息"，并说明需要哪一项。
+      3. 涉及退款、改地址、取消订单等写操作，必须先复述关键信息并等用户确认。
+      4. 回答用中文，条理清晰，金额保留两位小数。
+    top-k: 5                    # 召回条数：调到 5，宁可多给模型几条上下文
+    similarity-threshold: 0.5   # 相似度下限：太低会塞进无关片段，太高会漏召回
+    max-agent-steps: 5
+    chunk-size: 400             # 切块大小（token），中文约 300~450 字
+    min-chunk-size-chars: 80    # 过短的碎片会被合并，避免产生"半句话"块
+  rag:
+    auto-ingest: true          # 启动时把 classpath:kb 下的文档灌进向量库（学习用）
+  legacy:
+    # 既有业务系统的适配目标（示例：老 WMS/CRM/订单中心）
+    base-url: ${LEGACY_BASE_URL:http://localhost:8090/legacy}
+    mock: ${LEGACY_MOCK:true}  # true 时用本地模拟数据，方便没接口时先跑通
+  vector-store:
+    pg:
+      # 本机开发示例；生产/共享环境请用环境变量注入，不要把真实口令写进仓库
+      url: ${PGVECTOR_URL:jdbc:postgresql://localhost:5432/ai_learn}
+      username: ${PGVECTOR_USERNAME:ai}
+      password: ${PGVECTOR_PASSWORD:ai}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,beans
+
+logging:
+  level:
+    root: INFO
+    com.ailearn: DEBUG
+    org.springframework.ai.chat.client.advisor: DEBUG

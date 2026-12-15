@@ -1,0 +1,34 @@
+# ===== 密钥与本地配置 =====
+# .env 含真实 API Key，只保留在本机；协作方复制 .env.example 填写
+.env
+.env.local
+
+# ===== 构建产物 =====
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+
+# ===== 日志与临时文件 =====
+*.log
+logs/
+*.pid
+*.tmp
+
+# ===== IDE =====
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+
+# ===== 操作系统 =====
+.DS_Store
+Thumbs.db
+desktop.ini

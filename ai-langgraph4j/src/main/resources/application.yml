@@ -1,0 +1,12 @@
+server:
+  port: 8082
+
+ai:
+  # 统一填不带 /v1 的地址；LangChain4j 需要 /v1，代码里会自动补齐
+  base-url: ${AI_BASE_URL:https://your-openai-compatible-gateway}
+  api-key: ${AI_API_KEY:sk-please-set-me}
+  chat-model: ${AI_CHAT_MODEL:gpt-4o-mini}
+
+logging:
+  level:
+    com.ailearn: DEBUG

@@ -1,0 +1,19 @@
+# 本地向量化方案：中转站没有 embedding 接口时用这个 profile
+# 启动：--spring.profiles.active=ollama-embed
+# 前置：安装 Ollama 并执行  ollama pull qwen3-embedding:0.6b
+# 说明：对话仍然走中转站（OpenAI 兼容），只有 embedding 切到本地 Ollama，零额外费用
+spring:
+  ai:
+    model:
+      # 只覆盖 embedding，chat 仍由默认 openai 配置提供
+      embedding: ollama
+    ollama:
+      base-url: http://localhost:11434
+      embedding:
+        model: qwen3-embedding:0.6b
+
+ai:
+  app:
+    # 阈值与模型强相关：qwen3 相关片段约 0.45~0.52、无关片段 0.32~0.40，0.35 能挡噪音又不漏召回；
+    # 换回 nomic-embed-text 时要调到 0.55 左右（nomic 的分数整体更高但区分度差）。
+    similarity-threshold: 0.35

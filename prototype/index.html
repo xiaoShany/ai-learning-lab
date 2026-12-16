@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智联商城 · AI 助理工作台（原型 v0.1）</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M13 6v2M13 11v2M13 16v2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v3.5M12 17.5V21M3 12h3.5M17.5 12H21M5.6 5.6l2.5 2.5M15.9 15.9l2.5 2.5M18.4 5.6l-2.5 2.5M8.1 15.9l-2.5 2.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-robot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/><path d="M2 13v4M22 13v4"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h5a3 3 0 0 1 3 3v6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></symbol>
+</svg>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">智</span>
+      <span class="brand-text">
+        <strong>智联商城 · AI 助理工作台</strong>
+        <small>前端原型 v0.1 · 对应 ai-learning-lab 现有接口</small>
+      </span>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="seg" id="envSwitch" role="tablist" aria-label="运行模式">
+        <button class="seg-btn is-active" data-env="mock" role="tab" aria-selected="true">演示数据</button>
+        <button class="seg-btn" data-env="real" role="tab" aria-selected="false">真实后端</button>
+      </div>
+      <button class="identity" id="identityBtn" title="修改租户与用户身份">
+        <svg class="icon"><use href="#i-user"></use></svg>
+        <span id="identityText">t1 · u1001</span>
+      </button>
+      <span class="health" id="healthBadge"><i class="dot"></i><span>演示模式</span></span>
+    </div>
+  </header>
+
+  <div class="shell">
+
+    <nav class="sidebar" aria-label="主导航">
+      <p class="nav-group">对话</p>
+      <a class="nav-item" href="#/chat" data-nav="chat">
+        <svg class="icon"><use href="#i-chat"></use></svg><span>智能对话</span>
+      </a>
+
+      <p class="nav-group">操作</p>
+      <a class="nav-item" href="#/tickets" data-nav="tickets">
+        <svg class="icon"><use href="#i-ticket"></use></svg><span>工单审核</span>
+        <em class="nav-badge" id="pendingBadge" hidden>0</em>
+      </a>
+      <a class="nav-item" href="#/audit" data-nav="audit">
+        <svg class="icon"><use href="#i-shield"></use></svg><span>护栏与审计</span>
+      </a>
+      <a class="nav-item" href="#/kb" data-nav="kb">
+        <svg class="icon"><use href="#i-db"></use></svg><span>知识库</span>
+      </a>
+
+      <div class="sidebar-foot">
+        <p>当前版本定位</p>
+        <span>原型页面 + 需求说明，不改动后端代码</span>
+        <a href="../docs/08-前端原型与需求说明.md" class="sidebar-link">查看需求说明 →</a>
+      </div>
+    </nav>
+
+    <main class="main" id="main">
+
+      <!-- ==================== 对话 ==================== -->
+      <section class="view" id="view-chat" data-view="chat">
+        <div class="chat-layout">
+
+          <section class="chat-panel" aria-label="对话区">
+            <header class="chat-head">
+              <div class="scene-tabs" id="sceneTabs" role="tablist" aria-label="对话场景"></div>
+              <button class="btn btn-ghost btn-sm" id="chatNewSession" type="button">新会话</button>
+            </header>
+
+            <div class="chat-scroll" id="chatScroll">
+              <div class="chat-empty" id="chatEmpty"></div>
+              <div class="msg-list" id="msgList"></div>
+            </div>
+
+            <form class="composer" id="composerForm">
+              <div class="composer-top">
+                <span class="composer-scene" id="composerScene"></span>
+                <span class="composer-hint" id="composerHint"></span>
+              </div>
+              <textarea id="chatInput" rows="1" placeholder="输入问题，Enter 发送，Shift + Enter 换行"></textarea>
+              <div class="composer-bottom">
+                <span class="char-count" id="charCount"></span>
+                <div class="composer-btns">
+                  <button class="btn btn-ghost btn-sm" id="chatStop" type="button" hidden>
+                    <svg class="icon"><use href="#i-stop"></use></svg>停止
+                  </button>
+                  <button class="btn btn-primary" id="chatSend" type="submit">
+                    <svg class="icon"><use href="#i-send"></use></svg>发送
+                  </button>
+                </div>
+              </div>
+            </form>
+          </section>
+
+          <aside class="chat-aside" id="chatAside" aria-label="场景说明与运行详情"></aside>
+
+        </div>
+      </section>
+
+      <!-- ==================== 工单审核 ==================== -->
+      <section class="view" id="view-tickets" data-view="tickets">
+        <div class="page-head">
+          <div>
+            <h1>工单审核</h1>
+            <p class="page-sub">AI 分类与起草 → 人工审核（HITL）→ 结案。审核动作仅内部流转，不触达用户。</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-ghost" id="ticketRefresh" type="button">
+              <svg class="icon"><use href="#i-refresh"></use></svg>刷新
+            </button>
+            <button class="btn btn-primary" id="ticketNew" type="button">
+              <svg class="icon"><use href="#i-plus"></use></svg>新建工单
+            </button>
+          </div>
+        </div>
+
+        <div class="banner banner-warn" id="ticketRealHint" hidden>
+          真实模式下工单队列只能展示<strong>本浏览器创建</strong>的工单：后端暂无工单列表接口（待补 P0），刷新页面后凭 ticketId 仍可查询单条。
+        </div>
+
+        <div class="split">
+          <section class="card list-card" aria-label="工单列表">
+            <div class="list-toolbar">
+              <div class="seg seg-sm" id="ticketFilter"></div>
+              <label class="search">
+                <svg class="icon"><use href="#i-search"></use></svg>
+                <input id="ticketSearch" type="search" placeholder="搜索工单号 / 问题">
+              </label>
+            </div>
+            <div class="ticket-list" id="ticketList"></div>
+            <p class="list-foot" id="ticketListFoot"></p>
+          </section>
+
+          <section class="card detail-card" id="ticketDetail" aria-label="工单详情"></section>
+        </div>
+      </section>
+
+      <!-- ==================== 护栏与审计 ==================== -->
+      <section class="view" id="view-audit" data-view="audit">
+        <div class="page-head">
+          <div>
+            <h1>护栏与审计</h1>
+            <p class="page-sub">业务网关的调用黑匣子：谁、在什么场景、问了什么、答了什么、花了多少。</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-ghost" id="auditRefresh" type="button">
+              <svg class="icon"><use href="#i-refresh"></use></svg>刷新
+            </button>
+          </div>
+        </div>
+
+        <div class="stat-row" id="auditStats"></div>
+
+        <section class="card">
+          <div class="list-toolbar">
+            <div class="seg seg-sm" id="auditFilter"></div>
+            <label class="search">
+              <svg class="icon"><use href="#i-search"></use></svg>
+              <input id="auditSearch" type="search" placeholder="搜索审计 ID / 用户 / 问题内容">
+            </label>
+            <label class="select-wrap">
+              <span>条数</span>
+              <select id="auditLimit">
+                <option value="20">20</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+            </label>
+          </div>
+          <div class="table-wrap" id="auditTable"></div>
+          <p class="table-foot" id="auditFoot"></p>
+        </section>
+
+        <div class="split split-audit">
+          <div class="callout">
+            <svg class="icon"><use href="#i-alert"></use></svg>
+            <div>
+              <strong>当前实现的能力边界</strong>
+              <ul>
+                <li>审计记录存于进程内存，最多保留 200 条，重启即清空；无分页、无租户/用户筛选（待补 P1）。</li>
+                <li>拦截记录与正常调用同表，靠 <code>scene=blocked</code> 区分；拦截原因写在 answer 字段里（待补独立字段）。</li>
+                <li>answer 已脱敏（手机号/身份证/银行卡），question 原文存储未脱敏（需确认合规要求）。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card demo-card">
+            <h3>怎么产生一条拦截记录？</h3>
+            <p>在「智能对话 → 业务网关」场景发送一段含提示词注入关键词的内容，输入护栏会在调用模型前拦截，并写一条 <code>scene=blocked</code> 的审计。</p>
+            <button class="btn btn-ghost btn-sm" id="gotoGatewayDemo" type="button">去对话页演示拦截</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 知识库 ==================== -->
+      <section class="view" id="view-kb" data-view="kb">
+        <div class="page-head">
+          <div>
+            <h1>知识库</h1>
+            <p class="page-sub">文档入库（切块 + 向量化）与召回调试。RAG 问答在对话页的「知识库问答」场景。</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <section class="card">
+            <header class="card-head">
+              <h2>文档入库</h2>
+              <span class="chip chip-muted">POST /api/rag/ingest</span>
+            </header>
+            <form id="kbIngestForm" class="form">
+              <label class="field">
+                <span>文档标题 <b>*</b></span>
+                <input class="input" id="kbTitle" type="text" placeholder="例如：内部FAQ-退换货补充" required>
+              </label>
+              <label class="field">
+                <span>租户 ID</span>
+                <input class="input" id="kbTenant" type="text" value="t1" placeholder="默认 t1">
+                <small>不同租户的知识互相隔离，检索时按 tenantId 过滤。</small>
+              </label>
+              <label class="field">
+                <span>正文 <b>*</b></span>
+                <textarea class="input" id="kbText" rows="9" placeholder="粘贴制度、FAQ、操作手册等纯文本内容"></textarea>
+                <small>后端按 chunk-size=400 token 切块，过短碎片会合并；标题会自动回填进每个块。</small>
+              </label>
+              <div class="form-foot">
+                <span class="form-msg" id="kbIngestMsg"></span>
+                <button class="btn btn-primary" type="submit" id="kbIngestBtn">入库</button>
+              </div>
+            </form>
+            <div id="kbIngestResult"></div>
+          </section>
+
+          <section class="card">
+            <header class="card-head">
+              <h2>召回调试</h2>
+              <span class="chip chip-muted">GET /api/rag/search</span>
+            </header>
+            <form id="kbSearchForm" class="form">
+              <label class="field">
+                <span>查询语句 <b>*</b></span>
+                <input class="input" id="kbQuery" type="text" value="退货的运费谁承担" placeholder="输入要检索的问题">
+              </label>
+              <div class="field-row">
+                <label class="field">
+                  <span>租户 ID</span>
+                  <input class="input" id="kbSearchTenant" type="text" value="t1">
+                </label>
+                <label class="field">
+                  <span>topK</span>
+                  <input class="input" id="kbTopK" type="number" min="1" max="20" placeholder="默认 5">
+                </label>
+                <label class="field">
+                  <span>相似度阈值</span>
+                  <input class="input" id="kbThreshold" type="number" min="0" max="1" step="0.05" placeholder="默认 0.5">
+                </label>
+              </div>
+              <div class="form-foot">
+                <span class="form-msg" id="kbSearchMsg"></span>
+                <button class="btn btn-primary" type="submit" id="kbSearchBtn">检索</button>
+              </div>
+            </form>
+            <div id="kbSearchResult"></div>
+            <p class="hint hint-muted">
+              注意：接口在向量库不可用（未配置 embedding）时返回<strong>空数组</strong>，与"检索无命中"无法区分，页面只能统一提示（待补状态字段）。
+            </p>
+          </section>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+<div class="modal-root" id="modalRoot"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/mock.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

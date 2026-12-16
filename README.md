@@ -21,6 +21,7 @@
 | [05 知识库 RAG 工程化](docs/05-知识库RAG工程化.md) | 切块、metadata、混合检索、评测、常见坑 |
 | [06 与既有业务系统对接联动](docs/06-与既有业务系统对接联动.md) | 四种对接模式、适配层、MCP、HITL、灰度上线 |
 | [07 上线检查清单](docs/07-上线检查清单.md) | 发布前逐项自检 |
+| [08 前端原型与需求说明](docs/08-前端原型与需求说明.md) | 对话 / 操作页面原型、字段与状态、验收标准、待补接口 |
 
 ## 目录结构
 
@@ -32,6 +33,8 @@ ai-learning-lab/
 ├─ scripts/
 │  ├─ check-env.ps1           检查 JDK/Maven/环境变量
 │  └─ start.ps1               一键设置环境变量并启动指定模块
+├─ docs/                      方法论文档
+├─ prototype/                 前端原型：对话 + 工单审核 + 护栏审计 + 知识库（纯静态，支持演示数据）
 ├─ ai-springai/               主工程 :8080
 │  └─ src/main/java/com/ailearn/springai/
 │     ├─ config/              ChatClient、ChatMemory、VectorStore（内存/pgvector）
